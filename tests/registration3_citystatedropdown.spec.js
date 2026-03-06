@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { RegistrationPage } from '../page-objects/RegistrationPage';
+import cityState from '../test-data/city-state.json';
 
 test.describe('Student Registration Form3', () => {
   test('City dropdown is empty before selecting State', async ({ page }) => {
@@ -17,18 +18,14 @@ test.describe('Student Registration Form3', () => {
 
     await form.open();
 
-    await form.selectState('NCR');
-    await form.selectCity('Delhi');
+    for (const data of cityState) {
+      await form.selectState(data.state);
 
-    await expect(
-      page.locator('#city').getByText('Delhi', { exact: true }),
-    ).toBeVisible();
+      await page.locator('#city').click();
 
-    await form.selectState('Rajasthan');
-    await form.selectCity('Jaipur');
-
-    await expect(
-      page.locator('#city').getByText('Jaipur', { exact: true }),
-    ).toBeVisible();
+      for (const city of data.cities) {
+        await expect(page.getByRole('option', { name: city })).toBeVisible();
+      }
+    }
   });
 });
