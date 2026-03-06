@@ -39,11 +39,7 @@ export class RegistrationPage {
   async fillSubjects(subject) {
     const input = this.page.locator('#subjectsInput');
 
-    await input.click();
-
     await input.fill(subject);
-
-    await this.page.waitForSelector('.subjects-auto-complete__menu');
 
     await this.page
       .locator('.subjects-auto-complete__option')
@@ -51,6 +47,7 @@ export class RegistrationPage {
       .first()
       .click();
   }
+
   async selectHobby(hobby) {
     if (hobby === 'Sports')
       await this.page.locator('label[for="hobbies-checkbox-1"]').click();

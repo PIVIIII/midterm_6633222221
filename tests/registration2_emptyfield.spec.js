@@ -57,7 +57,6 @@ test.describe('Student Registration Form2', () => {
 
     for (const subject of user.subjects) {
       await form.fillSubjects(subject);
-      await page.waitForTimeout(300);
     }
 
     await form.selectHobby(user.hobby);
@@ -77,12 +76,11 @@ test.describe('Student Registration Form2', () => {
   test('Cannot submit when Mobile is empty', async ({ page }) => {
     const form = new RegistrationPage(page);
     const user = valid[0];
-    const invalidUser = invalid[0];
 
     await form.open();
     await form.fillForm(user);
 
-    await form.fillMobile(invalidUser.mobile);
+    await form.fillMobile(invalid[1].mobile);
 
     await form.submit();
 
